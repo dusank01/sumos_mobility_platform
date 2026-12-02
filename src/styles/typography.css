@@ -1,0 +1,29 @@
+/* ==========================================================================
+   Typography styles — one class per Figma text style.
+   ========================================================================== */
+
+.text-h1      { font: var(--text-h1-weight) var(--text-h1-size) / var(--text-h1-line) var(--font-family); }
+.text-h2      { font: var(--text-h2-weight) var(--text-h2-size) / var(--text-h2-line) var(--font-family); }
+.text-h3      { font: var(--text-h3-weight) var(--text-h3-size) / var(--text-h3-line) var(--font-family); }
+.text-title   { font: var(--text-title-weight) var(--text-title-size) / var(--text-title-line) var(--font-family); }
+.text-lead    { font: var(--text-lead-weight) var(--text-lead-size) / var(--text-lead-line) var(--font-family); }
+.text-body    { font: var(--text-body-weight) var(--text-body-size) / var(--text-body-line) var(--font-family); letter-spacing: var(--text-body-tracking); }
+.text-body-s  { font: var(--text-body-s-weight) var(--text-body-s-size) / var(--text-body-s-line) var(--font-family); }
+.text-small   { font: var(--text-small-weight) var(--text-small-size) / var(--text-small-line) var(--font-family); }
+.text-label   { font: var(--text-label-weight) var(--text-label-size) / var(--text-label-line) var(--font-family); }
+.text-caption { font: var(--text-caption-weight) var(--text-caption-size) / var(--text-caption-line) var(--font-family); }
+.text-overline{ font: var(--text-overline-weight) var(--text-overline-size) / var(--text-overline-line) var(--font-family); }
+.text-light   { font: var(--text-light-weight) var(--text-light-size) / var(--text-light-line) var(--font-family); }
+
+/* Screen-reader-only text */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

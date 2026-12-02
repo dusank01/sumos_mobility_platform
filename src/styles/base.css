@@ -1,0 +1,106 @@
+/* Reset + page-level rules shared by every screen */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-family);
+  font-size: var(--text-body-size);
+  color: var(--color-text-body);
+  background: var(--color-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+img,
+svg {
+  display: block;
+}
+
+button {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The last section of a page stretches so no blank band sits above the footer */
+main > :last-child {
+  flex: 1 0 auto;
+}
+
+/* Centred content column: 1200px at 1440 (120px margins, as in the frames) */
+.container {
+  width: 100%;
+  max-width: calc(1200px + 2 * var(--page-gutter));
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+:root {
+  --page-gutter: 120px;
+  --band-bg: #f6f9ff;
+}
+
+@media (max-width: 1439px) {
+  :root { --page-gutter: 64px; }
+}
+
+@media (max-width: 1023px) {
+  :root { --page-gutter: 32px; }
+}
+
+@media (max-width: 767px) {
+  :root { --page-gutter: 16px; }
+}
+
+/* Mobile/desktop-only copy where the two designs differ */
+@media (max-width: 767px) {
+  .only-desktop { display: none !important; }
+}
+
+@media (min-width: 768px) {
+  .only-mobile { display: none !important; }
+}
+
+/* Generic visible focus for anything without its own ring */
+:where(a, button, [tabindex]):focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

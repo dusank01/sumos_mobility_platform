@@ -1,0 +1,171 @@
+/* Home — 01 (desktop 1440) / M01 (mobile 390) */
+
+.home-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--sumos-gray-50);
+}
+
+.home-hero__shape {
+  position: absolute;
+  left: -384px;
+  top: -58px;
+  max-width: none;
+  pointer-events: none;
+}
+
+.home-hero__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-40);
+  padding-block: 120px;
+}
+
+.home-hero__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  width: 585px;
+  max-width: 100%;
+  flex: none;
+}
+
+.home-hero__title {
+  font-size: var(--text-h1-size);
+  line-height: var(--text-h1-line);
+  font-weight: var(--font-weight-bold);
+  color: var(--sumos-blue-300);
+}
+
+.home-hero__lead {
+  font-size: var(--text-lead-size);
+  line-height: var(--text-lead-line);
+  font-weight: var(--font-weight-regular);
+  color: var(--sumos-gray-300);
+}
+
+/* 01: 'Ilustracija 2' sits at x=652 inside the hero grid, vertically centred (-3.81px) */
+.home-hero__art--desktop {
+  position: absolute;
+  left: calc(var(--page-gutter) + 652px);
+  top: calc(50% - 3.81px);
+  transform: translateY(-50%);
+  width: 560px;
+  height: 379.38px;
+}
+
+.home-hero__art--mobile {
+  display: none;
+}
+
+/* ------------------------------------------------------------- Form card */
+
+.home-card {
+  background: var(--sumos-gray-50);
+  border: 1px solid var(--sumos-gray-100);
+  border-radius: var(--radius-xl);
+  padding: var(--space-24);
+}
+
+.inst-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+}
+
+.inst-form__fields {
+  display: grid;
+  gap: var(--space-20);
+}
+
+.inst-form--row .inst-form__fields {
+  grid-template-columns: 1fr 1fr;
+}
+
+.inst-form--stack .inst-form__fields {
+  gap: var(--space-16);
+}
+
+/* -------------------------------------------------- 1200–1439: art shrinks */
+
+@media (max-width: 1439px) {
+  .home-hero__art--desktop {
+    left: auto;
+    right: var(--page-gutter);
+    width: min(560px, calc(100% - 2 * var(--page-gutter) - 585px - 40px));
+    height: auto;
+  }
+}
+
+/* ------------------------------------------------------------- < 1200 */
+
+@media (max-width: 1199px) {
+  .home-hero__art--desktop {
+    display: none;
+  }
+
+  .home-hero__intro {
+    width: 100%;
+    max-width: 640px;
+    margin-inline: auto;
+  }
+
+  .home-hero__inner {
+    justify-content: center;
+    padding-block: 64px;
+  }
+}
+
+/* ------------------------------------------------------------- mobile */
+
+@media (max-width: 767px) {
+  .home-hero {
+    background: var(--sumos-gray-50);
+  }
+
+  .home-hero__shape {
+    display: none;
+  }
+
+  .home-hero__inner {
+    padding-block: 28px 32px;
+  }
+
+  .home-hero__intro {
+    gap: var(--space-16);
+  }
+
+  .home-hero__art--mobile {
+    display: block;
+    align-self: center;
+    width: 295px;
+    height: 200px;
+  }
+
+  .home-hero__title {
+    font-size: 32px;
+    line-height: 38px;
+  }
+
+  .home-hero__lead {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  /* M01: the mobile form card does carry the form shadow */
+  .home-card {
+    padding: var(--space-20) var(--space-16);
+    box-shadow: var(--shadow-form);
+  }
+
+  .home-card .inst-form {
+    gap: var(--space-16);
+  }
+
+  .inst-form--row .inst-form__fields {
+    grid-template-columns: 1fr;
+    gap: var(--space-16);
+  }
+}

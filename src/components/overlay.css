@@ -1,0 +1,166 @@
+/* Change institutions — modal (desktop) / bottom sheet (mobile) */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-16);
+  background: rgba(13, 23, 51, 0.55);
+}
+
+.overlay[data-entering] {
+  animation: overlay-fade 160ms ease-out;
+}
+
+.overlay[data-exiting] {
+  animation: overlay-fade 120ms ease-in reverse;
+}
+
+@keyframes overlay-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.overlay__panel {
+  width: 560px;
+  max-width: 100%;
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  background: var(--sumos-gray-50);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 24px 64px rgba(35, 54, 98, 0.18);
+  outline: none;
+}
+
+.overlay__panel--modal[data-entering] {
+  animation: overlay-rise 180ms ease-out;
+}
+
+@keyframes overlay-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+.overlay__dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  padding: 28px;
+  outline: none;
+}
+
+.overlay__head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-16);
+}
+
+.overlay__head-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 auto;
+}
+
+.overlay__title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: var(--font-weight-bold);
+  color: var(--sumos-blue-300);
+}
+
+.overlay__desc {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: var(--font-weight-regular);
+  color: var(--sumos-gray-300);
+}
+
+.overlay__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  margin: 0;
+  background: var(--sumos-gray-50);
+  border: 1px solid var(--sumos-gray-100);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.overlay__close:hover {
+  background: var(--sumos-gray-25);
+}
+
+.overlay .inst-form {
+  gap: var(--space-20);
+}
+
+/* ------------------------------------------------------------ Bottom sheet */
+
+.overlay--sheet {
+  align-items: flex-end;
+  padding: 0;
+}
+
+.overlay__panel--sheet {
+  width: 100%;
+  max-height: calc(100dvh - 48px);
+  border-radius: 20px 20px 0 0;
+  transition: transform 180ms ease-out;
+}
+
+.overlay__panel--sheet[data-entering] {
+  animation: sheet-up 220ms ease-out;
+}
+
+.overlay__panel--sheet[data-exiting] {
+  animation: sheet-up 160ms ease-in reverse;
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.overlay--sheet .overlay__dialog {
+  gap: var(--space-20);
+  padding: 0 var(--space-16) 28px;
+}
+
+.overlay__grabber-zone {
+  display: flex;
+  justify-content: center;
+  /* 12px top padding + 4px grabber, then the 20px dialog gap (Figma) */
+  padding: 12px 0 0;
+  cursor: grab;
+  touch-action: none;
+}
+
+.overlay__grabber {
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--sumos-gray-100);
+}
+
+.overlay--sheet .overlay__title {
+  font-size: 22px;
+  line-height: 28px;
+}
+
+.overlay--sheet .inst-form {
+  gap: var(--space-20);
+}

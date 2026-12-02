@@ -1,0 +1,59 @@
+/* ==========================================================================
+   Chip — Figma component set "Chip" (931:539)
+   tone: .chip--neutral (default) | .chip--outgoing | .chip--incoming
+   Radius full, 12.5px label. Optional 14px icon before the label.
+
+   Markup:
+     <span class="chip chip--neutral">Not available yet</span>
+     <span class="chip chip--outgoing">
+       <span class="chip__icon" aria-hidden="true"><img src="…" width="13.5817" height="11.6156" alt=""></span>
+       Label
+     </span>
+
+   A chip is not interactive and must not be the only status signal
+   (see build-spec §7): pair it with aria-disabled / text on the row.
+   ========================================================================== */
+
+.chip {
+  --chip-bg: var(--sumos-gray-25);
+  --chip-fg: var(--sumos-blue-300);
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: var(--space-4) 10px;
+
+  background: var(--chip-bg);
+  color: var(--chip-fg);
+  border-radius: var(--radius-full);
+
+  /* The Chip component uses Gilroy Bold 12.5 (the Overline style lists
+     SemiBold — the component wins here, see notes). */
+  font-family: var(--font-family);
+  font-size: var(--text-overline-size);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--text-overline-line);
+  white-space: nowrap;
+}
+
+.chip--neutral  { --chip-bg: var(--sumos-gray-25); --chip-fg: var(--sumos-blue-300); }
+.chip--outgoing { --chip-bg: var(--sumos-blue-50); --chip-fg: var(--sumos-blue-400); }
+.chip--incoming { --chip-bg: var(--sumos-teal-50); --chip-fg: var(--sumos-teal-400); }
+
+/* 14px icon slot; glyph positioned with the Figma insets
+   (22.27% top / 8.33% left, minus stroke bleed). */
+.chip__icon {
+  position: relative;
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.chip__icon img {
+  position: absolute;
+  left: 0.22px;
+  top: 2.17px;
+  display: block;
+  max-width: none;
+}

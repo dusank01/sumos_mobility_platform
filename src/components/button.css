@@ -1,0 +1,148 @@
+/* ==========================================================================
+   Button — Figma component set "Button" (931:502)
+   Variants: .btn--primary | .btn--ghost | .btn--on-green
+   Sizes:    default 48px (component) | .btn--sm 40px (as used on the screens)
+   Extras:   .btn--block (full width, centred) | .btn--icon-only (mobile "Swap")
+
+   Markup:
+     <button class="btn btn--primary" type="button">
+       <span class="btn__icon" aria-hidden="true"><img src="…" width="…" height="…" alt=""></span>
+       <span class="btn__label">Explore my mobility</span>
+     </button>
+   Use <a class="btn …"> for navigation (e.g. "Open Green Mobility Tool").
+
+   hover / focus-visible / active / disabled are NOT drawn in Figma; values
+   below are a proposal built from the existing tokens.
+   ========================================================================== */
+
+.btn {
+  --btn-bg: var(--sumos-blue-100);
+  --btn-fg: var(--sumos-gray-50);
+  --btn-border: transparent;
+  --btn-bg-hover: var(--sumos-blue-400);
+  --btn-bg-active: color-mix(in srgb, var(--sumos-blue-400) 85%, #000);
+  --btn-border-hover: var(--btn-border);
+  --btn-focus: var(--focus-ring-color);
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-height: 48px;
+  padding: var(--space-12) var(--space-24);
+  margin: 0;
+
+  border: 1px solid var(--btn-border);
+  border-radius: var(--radius-sm);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+
+  font-family: var(--font-family);
+  font-size: var(--text-body-size);
+  font-weight: var(--text-body-weight);
+  line-height: var(--text-body-line);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+/* Primary and On green have no stroke in Figma — drop the border so the
+   box matches 1:1 (Ghost keeps its 1px stroke). */
+.btn--primary,
+.btn--on-green {
+  border-width: 0;
+}
+
+.btn:hover {
+  background: var(--btn-bg-hover);
+  border-color: var(--btn-border-hover);
+}
+
+.btn:active {
+  background: var(--btn-bg-active);
+}
+
+.btn:focus-visible {
+  outline: var(--focus-ring-width) solid var(--btn-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Disabled: 40% opacity, as on the "Explore my mobility" instance (960:2952) */
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- Variants */
+
+/* Primary — blue/100, white label */
+.btn--primary {
+  --btn-bg: var(--sumos-blue-100);
+  --btn-fg: var(--sumos-gray-50);
+  --btn-bg-hover: var(--sumos-blue-400);
+  --btn-bg-active: color-mix(in srgb, var(--sumos-blue-400) 85%, #000);
+}
+
+/* Ghost — white, gray/100 stroke, navy label + icon */
+.btn--ghost {
+  --btn-bg: var(--sumos-gray-50);
+  --btn-fg: var(--sumos-blue-300);
+  --btn-border: var(--sumos-gray-100);
+  --btn-bg-hover: var(--sumos-gray-25);
+  --btn-border-hover: var(--sumos-gray-200);
+  --btn-bg-active: var(--sumos-blue-50);
+}
+
+/* On green — green/300 fill, green/50 label (Green Mobility Tool banner) */
+.btn--on-green {
+  --btn-bg: var(--sumos-green-300);
+  --btn-fg: var(--sumos-green-50);
+  --btn-bg-hover: var(--sumos-green-400);
+  --btn-bg-active: color-mix(in srgb, var(--sumos-green-400) 85%, #000);
+  --btn-focus: var(--sumos-green-400);
+}
+
+/* ------------------------------------------------------------------- Sizes */
+
+.btn--sm {
+  min-height: 40px;
+  height: 40px;
+}
+
+.btn--block {
+  display: flex;
+  width: 100%;
+}
+
+/* SemiBold label, as on the "Explore my mobility" instances */
+.btn--strong {
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Icon-only (mobile "Swap direction", 44 × 40) — give it an aria-label */
+.btn--icon-only {
+  padding-inline: var(--space-12);
+}
+
+/* -------------------------------------------------------------------- Icon */
+/* 18px slot; the SVG keeps its own width/height and is centred, matching
+   the Figma insets of every icon used in buttons. */
+.btn__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  overflow: visible;
+}
+
+.btn__icon img {
+  display: block;
+  max-width: none;
+}

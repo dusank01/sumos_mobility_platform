@@ -1,0 +1,641 @@
+/* Results — 02 (desktop) / M02 (mobile) + content states 04 */
+
+/* ============================================================ Title band */
+
+.title-band {
+  position: relative;
+  overflow: hidden;
+  background: var(--band-bg);
+  border-bottom: 1px solid var(--sumos-gray-100);
+  isolation: isolate;
+}
+
+/* Desktop: the Figma render of photo + gradient (740 × 296, its left edge is
+   the solid band colour) anchored to the right edge, full band height. */
+.title-band--photo {
+  background-image: var(--band-image);
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  background-size: auto 100%;
+}
+
+.title-band__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+  padding-block: 48px;
+}
+
+.title-band__title {
+  font-size: var(--text-h1-size);
+  line-height: var(--text-h1-line);
+  font-weight: var(--font-weight-bold);
+  color: var(--sumos-blue-300);
+}
+
+.title-band__lead {
+  font-size: var(--text-lead-size);
+  line-height: var(--text-lead-line);
+  color: var(--sumos-gray-300);
+}
+
+/* ----------------------------------------------------------- Route pills */
+
+.route {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+}
+
+.route__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+}
+
+.route-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 64px;
+  padding: 0 var(--space-16) 0 var(--space-8);
+  background: var(--sumos-gray-50);
+  border: 1px solid var(--sumos-gray-100);
+  border-radius: var(--radius-lg);
+  min-width: 0;
+}
+
+.route-pill__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 86.4px;
+  height: 48px;
+}
+
+.route-pill__logo img[src$='.png'] {
+  width: 86.4px;
+  height: 34.56px;
+  object-fit: contain;
+}
+
+.route-pill__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-weight: var(--font-weight-bold);
+}
+
+.route-pill__kicker {
+  font-size: 12px;
+  color: var(--sumos-blue-400);
+}
+
+.route-pill--destination .route-pill__kicker {
+  color: var(--sumos-green-300);
+}
+
+.route-pill__name {
+  font-size: 16px;
+  color: var(--sumos-blue-300);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ============================================================ Services */
+
+.services {
+  background: var(--sumos-gray-25);
+}
+
+/* In 02 the panels/banner column is 1220px wide and starts at x=120 like
+   the title (so it ends 100px from the right edge, not 120). */
+.services__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  padding-block: 32px 64px;
+  max-width: calc(1220px + 2 * var(--page-gutter) - 20px);
+  padding-right: calc(var(--page-gutter) - 20px);
+}
+
+@media (max-width: 767px) {
+  .services__inner {
+    padding-right: var(--page-gutter);
+  }
+}
+
+.services__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-8);
+}
+
+.services__swap {
+  padding-inline: var(--space-12);
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-24);
+  align-items: start;
+}
+
+.panels--pending {
+  min-height: 520px;
+}
+
+/* --------------------------------------------------------------- Panel */
+
+.panel {
+  background: var(--sumos-gray-50);
+  border: 1px solid var(--sumos-gray-100);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.panel__header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 22px;
+}
+
+.panel__tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--sumos-gray-100);
+  border-radius: var(--radius-lg);
+  background: var(--sumos-blue-50);
+}
+
+.panel__tile--incoming {
+  background: var(--sumos-green-50);
+}
+
+.panel__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: var(--font-weight-bold);
+}
+
+.panel__kicker {
+  font-size: 13px;
+  color: var(--sumos-blue-400);
+}
+
+.panel--incoming .panel__kicker {
+  font-size: 12px;
+  color: var(--sumos-green-300);
+}
+
+.panel__title {
+  font-size: var(--text-h3-size);
+  line-height: normal;
+  font-weight: var(--font-weight-bold);
+  color: var(--sumos-blue-300);
+  overflow-wrap: anywhere;
+}
+
+.panel__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 120px;
+  height: 48px;
+}
+
+.panel__logo img[src$='.png'] {
+  width: 120px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.panel__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.panel__none {
+  padding: 18px 22px 22px;
+  border-top: 1px solid var(--sumos-gray-100);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--sumos-gray-300);
+}
+
+/* --------------------------------------------------------- Service row */
+
+.service-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  padding: 18px 22px;
+  border-top: 1px solid var(--sumos-gray-100);
+}
+
+.service-row__tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--sumos-blue-50);
+}
+
+.service-row__tile--incoming {
+  background: var(--sumos-teal-50);
+}
+
+.service-row--unavailable .service-row__tile {
+  background: var(--sumos-gray-25);
+}
+
+/* Unavailable desktop icons are drawn at 40% (as in the FON → FOV frame) */
+.service-row--unavailable .service-row__icon.only-desktop {
+  opacity: 0.4;
+}
+
+.service-row__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.service-row__title {
+  font-size: var(--text-title-size);
+  font-weight: var(--font-weight-bold);
+  color: var(--sumos-blue-300);
+}
+
+.service-row__desc {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--sumos-gray-300);
+}
+
+.service-row__status {
+  flex: none;
+  padding: 4px 10px;
+  background: var(--sumos-gray-25);
+  border-radius: var(--radius-full);
+  font-size: 12.5px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--sumos-blue-300);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------- Non-partner note (amber) */
+
+.panel__note {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+  padding: 20px 24px 24px;
+  border-top: 1px solid var(--sumos-gray-100);
+}
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--sumos-amber-50);
+  border-radius: var(--radius-md);
+}
+
+.notice__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.notice__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.notice__title {
+  font-size: 15px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--sumos-amber-600);
+}
+
+.notice__body {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--sumos-gray-300);
+}
+
+/* ============================================================== States */
+
+.state-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-12);
+  padding: 56px 20px;
+  background: var(--sumos-gray-50);
+  border: 1px solid var(--sumos-gray-100);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.state-box__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--space-4);
+}
+
+.state-box__title {
+  font-size: 20px;
+  font-weight: var(--font-weight-bold);
+  color: var(--sumos-blue-300);
+}
+
+.state-box__text {
+  max-width: 440px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--sumos-blue-200);
+}
+
+.state-box__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-12);
+  padding-top: var(--space-12);
+}
+
+/* ------------------------------------------------------------ Skeleton */
+
+.skeleton-panel {
+  background: var(--sumos-gray-50);
+  border: 1px solid var(--sumos-gray-100);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.skeleton-panel__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  padding: 20px 24px;
+}
+
+.skeleton-panel__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  padding: 16px 24px;
+  border-top: 1px solid var(--sumos-gray-100);
+}
+
+.skeleton-panel__bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sk {
+  display: block;
+  max-width: 100%;
+  border-radius: 6px;
+  background: var(--sumos-gray-100);
+  animation: sk-pulse 1.4s ease-in-out infinite;
+}
+
+.sk--tile {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-lg);
+}
+
+.sk--row-tile {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+}
+
+.sk--action {
+  flex: none;
+  width: 120px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes sk-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* ============================================================ < 1024 */
+
+/* Two 598px panels need ~1200px; below that they stack */
+@media (max-width: 1199px) {
+  .panels {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Between mobile and 1440 the text column keeps its width, so slide the
+   photo to the right to keep it out from under the text. */
+@media (max-width: 1279px) {
+  .title-band--photo {
+    background-position: calc(100% + 120px) bottom;
+  }
+}
+
+@media (max-width: 1023px) {
+  .title-band--photo {
+    background-position: calc(100% + 280px) bottom;
+  }
+}
+
+/* ============================================================== Mobile */
+
+@media (max-width: 767px) {
+  .title-band {
+    border-bottom: 0;
+  }
+
+  .title-band--photo {
+    background-image: none;
+  }
+
+  /* M02: photo on top, 390 × 190, fades into the band over its last 80px */
+  .title-band__photo {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+  }
+
+  .title-band--photo::before {
+    content: '';
+    position: absolute;
+    inset: 110px 0 auto;
+    height: 80px;
+    z-index: 1;
+    background: linear-gradient(to bottom, rgba(246, 249, 255, 0), var(--band-bg));
+  }
+
+  .title-band__inner {
+    z-index: 2;
+    gap: 14px;
+    padding-block: 16px 24px;
+  }
+
+  .title-band__title {
+    font-size: 30px;
+    line-height: 36px;
+  }
+
+  .title-band__lead {
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  .route {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-8);
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .route__arrow {
+    display: none;
+  }
+
+  .route-pill {
+    width: 100%;
+  }
+
+  .services__inner {
+    gap: var(--space-16);
+    padding-block: 20px 28px;
+  }
+
+  .services__swap .btn__label {
+    display: none;
+  }
+
+  .panels {
+    gap: var(--space-16);
+  }
+
+  .panel__header {
+    gap: var(--space-12);
+    padding: 16px;
+  }
+
+  .panel__tile {
+    width: 44px;
+    height: 44px;
+  }
+
+  .panel__kicker,
+  .panel--incoming .panel__kicker {
+    font-size: 11px;
+    line-height: 14px;
+  }
+
+  .panel--incoming .panel__kicker {
+    color: var(--sumos-teal-400);
+  }
+
+  .panel__tile--incoming {
+    background: var(--sumos-teal-50);
+  }
+
+  .panel__title {
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .service-row {
+    gap: var(--space-12);
+    padding: 14px 16px;
+  }
+
+  /* M02: bordered tiles; unavailable icons faded like on desktop */
+  .service-row__tile {
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--sumos-gray-100);
+  }
+
+  .service-row--unavailable .service-row__icon.only-mobile {
+    opacity: 0.4;
+  }
+
+  .service-row__title {
+    font-size: 15px;
+    line-height: 20px;
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .service-row__desc {
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .service-row__status {
+    padding: 4px 8px;
+    border: 1px solid var(--sumos-gray-100);
+    font-size: 11px;
+    line-height: 14px;
+  }
+
+  .panel__note {
+    padding: 16px;
+  }
+
+  .skeleton-panel__row {
+    padding: 14px 16px;
+  }
+
+  .sk--action {
+    width: 40px;
+  }
+
+  .state-box {
+    padding: 40px 16px;
+  }
+}

@@ -1,0 +1,125 @@
+/* ==========================================================================
+   SuMoS Student Mobility Portal — design tokens
+   Source: Figma "SuMoS" › Student Mobility Portal › Style Guide (node 1000:1026)
+   Colour values mirror the Figma variable collection "SuMos".
+   ========================================================================== */
+
+:root {
+  /* ---------------------------------------------------------------- Colour */
+  /* Blue — outgoing / primary */
+  --sumos-blue-50: #eaf1ff;   /* light blue background */
+  --sumos-blue-100: #518efa;  /* primary button */
+  --sumos-blue-200: #455369;  /* secondary text */
+  --sumos-blue-300: #233662;  /* primary text, headings (navy) */
+  --sumos-blue-400: #2459c8;  /* outgoing accent */
+
+  /* Teal — incoming */
+  --sumos-teal-50: #e3f6f6;
+  --sumos-teal-300: #14a3a6;  /* icons / large text only (3.08:1 on white) */
+  --sumos-teal-400: #0b7377;  /* incoming accent */
+
+  /* Green — Green Mobility Tool, illustrations */
+  --sumos-green-50: #f1f8e8;  /* hero background */
+  --sumos-green-100: #f9f8d6; /* Green banner background */
+  --sumos-green-200: #b6d989;
+  --sumos-green-300: #64a550;
+  --sumos-green-400: #185904;
+
+  /* Gray */
+  --sumos-gray-25: #f4f6fa;   /* section background */
+  --sumos-gray-50: #ffffff;   /* surfaces */
+  --sumos-gray-100: #e5e7eb;  /* borders */
+  --sumos-gray-200: #bfbfbf;  /* placeholder / disabled */
+  --sumos-gray-300: #444444;  /* body text */
+  --sumos-gray-400: #000000;
+
+  /* Feedback */
+  --sumos-amber-50: #fff5e3;
+  --sumos-amber-600: #9a5b00;
+  --sumos-red-50: #fdecea;
+  --sumos-red-600: #b42318;
+  --sumos-red: #dc493a;       /* error icon */
+
+  /* Semantic aliases: blue = outgoing, teal = incoming, green = Green tool */
+  --color-text: var(--sumos-blue-300);
+  --color-text-body: var(--sumos-gray-300);
+  --color-text-secondary: var(--sumos-blue-200);
+  --color-surface: var(--sumos-gray-50);
+  --color-surface-muted: var(--sumos-gray-25);
+  --color-border: var(--sumos-gray-100);
+  --color-border-strong: var(--sumos-gray-200);
+
+  --color-outgoing: var(--sumos-blue-400);
+  --color-outgoing-subtle: var(--sumos-blue-50);
+  --color-incoming: var(--sumos-teal-400);
+  --color-incoming-subtle: var(--sumos-teal-50);
+
+  /* Navy used for all shadows (= blue/300 #233662) */
+  --shadow-color: 35 54 98;
+
+  /* ------------------------------------------------------------ Typography */
+  /* Gilroy everywhere (see fonts.css for @font-face). */
+  --font-family: "Gilroy", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Style: size / line-height / weight. "normal" = Figma "Auto" line-height. */
+  --text-h1-size: 48px;      --text-h1-line: 56px;     --text-h1-weight: var(--font-weight-bold);       /* Display / H1 — page titles */
+  --text-h2-size: 32px;      --text-h2-line: normal;   --text-h2-weight: var(--font-weight-bold);       /* section titles, banners */
+  --text-h3-size: 24px;      --text-h3-line: normal;   --text-h3-weight: var(--font-weight-bold);       /* panel titles */
+  --text-title-size: 17px;   --text-title-line: normal; --text-title-weight: var(--font-weight-bold);   /* service names, card titles */
+  --text-lead-size: 18px;    --text-lead-line: 24px;   --text-lead-weight: var(--font-weight-regular);  /* intro paragraphs */
+  --text-body-size: 16px;    --text-body-line: normal; --text-body-weight: var(--font-weight-medium);   /* buttons, fields, body */
+  --text-body-tracking: -0.144px;
+  --text-body-s-size: 15px;  --text-body-s-line: normal; --text-body-s-weight: var(--font-weight-medium); /* secondary text */
+  --text-small-size: 14px;   --text-small-line: 20px;  --text-small-weight: var(--font-weight-regular); /* descriptions */
+  --text-label-size: 14px;   --text-label-line: normal; --text-label-weight: var(--font-weight-semibold); /* field labels */
+  --text-caption-size: 12.5px; --text-caption-line: normal; --text-caption-weight: var(--font-weight-regular); /* hints, meta */
+  --text-overline-size: 12.5px; --text-overline-line: normal; --text-overline-weight: var(--font-weight-semibold); /* kickers, chips */
+  --text-light-size: 14px;   --text-light-line: normal; --text-light-weight: var(--font-weight-light);  /* footer notes */
+
+  /* --------------------------------------------------------------- Spacing */
+  /* 8-point grid */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-56: 56px;
+  --space-64: 64px;
+  --space-80: 80px;
+
+  /* Layout */
+  --layout-content-width: 1160px; /* inside a 1440 frame, 140px side margins */
+  --layout-frame-width: 1440px;
+  --layout-mobile-width: 390px;
+
+  /* ---------------------------------------------------------------- Radius */
+  --radius-sm: 8px;      /* buttons, fields */
+  --radius-md: 10px;     /* link button */
+  --radius-lg: 12px;     /* panels, cards */
+  --radius-xl: 16px;     /* banner, form card */
+  --radius-full: 999px;  /* chips, badges */
+
+  /* ------------------------------------------------------------- Elevation */
+  --shadow-card: 0 6px 20px 0 rgb(var(--shadow-color) / 0.06);
+  --shadow-form: 0 12px 32px 0 rgb(var(--shadow-color) / 0.08);
+  --shadow-dropdown: 0 16px 40px 0 rgb(var(--shadow-color) / 0.14);
+  --shadow-control: 0 1px 1px 0 rgb(var(--shadow-color) / 0.06); /* Link button (default) */
+
+  /* ----------------------------------------------------------------- Focus */
+  /* Not drawn in Figma — proposed: 2px blue/400 ring, 2px offset (6.29:1 on white). */
+  --focus-ring-color: var(--sumos-blue-400);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* ---------------------------------------------------------------- Motion */
+  --transition-fast: 120ms ease-out;
+}

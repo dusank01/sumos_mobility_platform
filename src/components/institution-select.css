@@ -1,0 +1,230 @@
+/* Institution select — Figma "Select" (950:2478) + "Menu item" (951:2533) */
+
+.inst-select {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.inst-select__label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-label-size);
+  font-weight: var(--font-weight-semibold);
+  color: var(--sumos-gray-300);
+}
+
+.inst-select__label-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.inst-select__label-icon img {
+  max-width: none;
+  /* label icons are exported at ~15px for a 16px slot; keep native size */
+}
+
+.inst-select__field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  height: 48px;
+  padding: 4px 14px;
+  margin: 0;
+  background: var(--sumos-gray-50);
+  border: 1px solid var(--sumos-gray-200);
+  border-radius: var(--radius-sm);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.inst-select__field:hover {
+  border-color: var(--sumos-blue-200);
+}
+
+.inst-select__field[data-focus-visible] {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Open: 2px blue/100 stroke (drawn inside so the box doesn't move) */
+.inst-select__field[data-pressed],
+.inst-select[data-open] .inst-select__field {
+  border-color: var(--sumos-blue-100);
+  box-shadow: inset 0 0 0 1px var(--sumos-blue-100);
+}
+
+.inst-select__value {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.inst-select__placeholder {
+  font-size: 14px;
+  font-weight: var(--font-weight-regular);
+  color: var(--sumos-gray-200);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inst-select__value-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 90px;
+  height: 36px;
+}
+
+.inst-select__value-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.inst-select__value-logo--globe {
+  width: 36px;
+}
+
+.inst-select__value-name {
+  font-size: var(--text-body-size);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--text-body-tracking);
+  color: var(--sumos-blue-300);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inst-select__chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-left: auto;
+  transition: transform var(--transition-fast);
+}
+
+.inst-select[data-open] .inst-select__chevron {
+  transform: rotate(180deg);
+}
+
+/* --------------------------------------------------------------- Dropdown */
+
+.inst-select__popover {
+  width: max(320px, var(--trigger-width));
+  max-width: calc(100vw - 32px);
+  background: var(--sumos-gray-50);
+  border: 1px solid var(--sumos-gray-100);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 12px 32px rgba(13, 20, 41, 0.16);
+  overflow: auto;
+  max-height: 384px;
+  outline: none;
+}
+
+.inst-select__popover[data-entering] {
+  animation: inst-pop 120ms ease-out;
+}
+
+@keyframes inst-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.inst-select__menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px;
+  outline: none;
+}
+
+.inst-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-8) var(--space-12) var(--space-8) var(--space-8);
+  border-radius: 6px;
+  cursor: pointer;
+  outline: none;
+}
+
+.inst-option[data-hovered],
+.inst-option[data-focused] {
+  background: var(--sumos-gray-25);
+}
+
+.inst-option[data-focus-visible] {
+  box-shadow: inset 0 0 0 2px var(--focus-ring-color);
+}
+
+.inst-option[data-selected] {
+  background: var(--sumos-blue-50);
+}
+
+.inst-option[data-disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.inst-option__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 76px;
+  height: 44px;
+  background: var(--sumos-gray-50);
+  border-radius: 6px;
+}
+
+.inst-option__logo img {
+  width: 72px;
+  height: 28.8px;
+  object-fit: contain;
+}
+
+.inst-option__text {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.inst-option__name {
+  font-size: 15px;
+  font-weight: var(--font-weight-medium);
+  color: var(--sumos-blue-300);
+}
+
+.inst-option__desc {
+  font-size: var(--text-caption-size);
+  font-weight: var(--font-weight-regular);
+  color: var(--sumos-blue-200);
+}
+
+.inst-option__check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+}

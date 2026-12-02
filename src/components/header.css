@@ -1,0 +1,88 @@
+/* Header — desktop 88px (932:341), mobile 65px (1007:1280) */
+
+.site-header {
+  position: relative;
+  background: var(--sumos-gray-50);
+  border-bottom: 1px solid var(--sumos-gray-100);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  height: 87px; /* + 1px border = 88 */
+}
+
+.site-header__inner {
+  gap: var(--space-20);
+}
+
+.site-header__logo-link {
+  display: block;
+  border-radius: var(--radius-sm);
+}
+
+.site-header__title {
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.site-header__logo {
+  width: 150px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.site-header__divider {
+  width: 1px;
+  height: 40px;
+  background: var(--sumos-gray-100);
+}
+
+.site-header__title {
+  font-size: 22px;
+  font-weight: var(--font-weight-bold);
+  line-height: normal;
+  color: var(--sumos-blue-300);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-16);
+  top: -48px;
+  z-index: 10;
+  padding: var(--space-8) var(--space-16);
+  background: var(--sumos-blue-400);
+  color: var(--sumos-gray-50);
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: var(--space-8);
+}
+
+@media (max-width: 767px) {
+  .site-header__inner {
+    height: 64px; /* + border = 65 */
+  }
+
+  .site-header__inner {
+    gap: var(--space-12);
+  }
+
+  .site-header__logo {
+    width: 94px;
+    height: 40px;
+  }
+
+  .site-header__divider {
+    height: 28px;
+  }
+
+  .site-header__title {
+    font-size: 14px;
+    line-height: 17px;
+  }
+}

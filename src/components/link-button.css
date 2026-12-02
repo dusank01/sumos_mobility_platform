@@ -1,0 +1,76 @@
+/* ==========================================================================
+   Link button — Figma component set "Link button" (988:1404)
+   Icon-only, 40 × 40, radius 10. Opens a partner service in a new tab.
+   tone:  .link-btn--outgoing (blue) | .link-btn--incoming (teal)
+   state: Default → Hover (filled, white arrow). Hover also applies on
+          :focus-visible so keyboard users get the same feedback.
+
+   Markup:
+     <a class="link-btn link-btn--incoming" href="…" target="_blank" rel="noopener noreferrer"
+        aria-label="Open Frequently asked questions at FOV Kranj (opens in a new tab)">
+       <img class="link-btn__icon link-btn__icon--default" src="assets/icons/link-inc-default.svg" width="20" height="20" alt="">
+       <img class="link-btn__icon link-btn__icon--hover"   src="assets/icons/link-hover.svg"       width="20" height="20" alt="">
+     </a>
+   ========================================================================== */
+
+.link-btn {
+  --link-btn-accent: var(--sumos-blue-400);
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+
+  background: var(--sumos-gray-50);
+  border: 1px solid var(--sumos-gray-100);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-control);
+
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.link-btn--outgoing { --link-btn-accent: var(--sumos-blue-400); }
+.link-btn--incoming { --link-btn-accent: var(--sumos-teal-400); }
+
+.link-btn__icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  max-width: none;
+}
+
+.link-btn__icon--hover { display: none; }
+
+/* Hover state (Figma "state=Hover"); .is-hover forces it, e.g. for docs */
+.link-btn:hover,
+.link-btn:focus-visible,
+.link-btn.is-hover {
+  background: var(--link-btn-accent);
+  border-color: var(--link-btn-accent);
+  box-shadow: none;
+}
+
+.link-btn:hover .link-btn__icon--default,
+.link-btn:focus-visible .link-btn__icon--default,
+.link-btn.is-hover .link-btn__icon--default { display: none; }
+
+.link-btn:hover .link-btn__icon--hover,
+.link-btn:focus-visible .link-btn__icon--hover,
+.link-btn.is-hover .link-btn__icon--hover { display: block; }
+
+.link-btn:active {
+  background: color-mix(in srgb, var(--link-btn-accent) 85%, #000);
+}
+
+.link-btn:focus-visible {
+  outline: var(--focus-ring-width) solid var(--link-btn-accent);
+  outline-offset: var(--focus-ring-offset);
+}

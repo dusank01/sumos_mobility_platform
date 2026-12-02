@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Gilroy, self-hosted.
+   Gilroy is a commercial font: confirm the web licence, then put the .woff2
+   files in /public/fonts/. Until they are there the browser uses a locally
+   installed Gilroy if one exists, otherwise the fallback stack in tokens.css.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Gilroy";
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  src: local("Gilroy Light"), local("Gilroy-Light"),
+       url("/fonts/Gilroy-Light.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Gilroy";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: local("Gilroy Regular"), local("Gilroy-Regular"),
+       url("/fonts/Gilroy-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Gilroy";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: local("Gilroy Medium"), local("Gilroy-Medium"),
+       url("/fonts/Gilroy-Medium.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Gilroy";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: local("Gilroy SemiBold"), local("Gilroy-SemiBold"),
+       url("/fonts/Gilroy-SemiBold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Gilroy";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: local("Gilroy Bold"), local("Gilroy-Bold"),
+       url("/fonts/Gilroy-Bold.woff2") format("woff2");
+}
