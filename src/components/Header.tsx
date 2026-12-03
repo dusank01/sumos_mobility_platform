@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { links } from '../config';
 import './header.css';
 
 export function Header() {
@@ -9,14 +8,14 @@ export function Header() {
         Skip to content
       </a>
       <div className="site-header__inner container">
-        {/* Link map: SuMoS logo → project site; product name → portal home */}
-        <a className="site-header__logo-link" href={links.aboutProject} target="_blank" rel="noopener noreferrer">
+        {/* SuMoS logo → full reload of the portal home; product name → portal home (client-side) */}
+        <a className="site-header__logo-link" href="/">
           <img
             className="site-header__logo"
             src="/assets/logos/sumos-logo.png"
             width={150}
             height={64}
-            alt="SuMoS project website (opens in a new tab)"
+            alt="SuMoS Student Mobility Portal: home"
           />
         </a>
         <span className="site-header__divider" aria-hidden="true" />

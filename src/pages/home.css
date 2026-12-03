@@ -20,7 +20,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-40);
-  padding-block: 120px;
+  padding-block: 64px 96px;
 }
 
 .home-hero__intro {
@@ -114,7 +114,7 @@
 
   .home-hero__inner {
     justify-content: center;
-    padding-block: 64px;
+    padding-block: 40px 56px;
   }
 }
 
@@ -130,7 +130,7 @@
   }
 
   .home-hero__inner {
-    padding-block: 28px 32px;
+    padding-block: 16px 32px;
   }
 
   .home-hero__intro {
@@ -140,8 +140,8 @@
   .home-hero__art--mobile {
     display: block;
     align-self: center;
-    width: 295px;
-    height: 200px;
+    width: 236px;
+    height: 160px;
   }
 
   .home-hero__title {

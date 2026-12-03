@@ -65,6 +65,7 @@
     { "institution": "fon", "direction": "outgoing", "kind": "ai-assistant", "title": "AI Mobility Assistant", "description": "Chatbot for outgoing students", "url": null },
     { "institution": "fon", "direction": "outgoing", "kind": "faq", "title": "Frequently asked questions", "description": "Answers for outgoing students", "url": "https://g67c25e3a79f258-sumosai.adb.eu-frankfurt-1.oraclecloudapps.com/ords/r/sumosai/sumos-faq/faceted-search?P4_INSTITUTION=UB-FON&P4_STUDENT_CLASS=out" },
     { "institution": "fon", "direction": "outgoing", "kind": "documents", "title": "Documents & resources", "description": "Forms and guides for your application", "url": null },
+    { "institution": "fon", "direction": "outgoing", "kind": "course-information", "title": "Course information", "description": "Course catalogue of your home institution", "url": null },
     { "institution": "fon", "direction": "outgoing", "kind": "contact", "title": "Contact Mobility Office", "description": "International relations office at home", "url": null },
 
     { "institution": "fon", "direction": "incoming", "kind": "ai-assistant", "title": "AI Mobility Assistant", "description": "Chatbot for incoming students", "url": null },
@@ -76,6 +77,7 @@
     { "institution": "fov", "direction": "outgoing", "kind": "ai-assistant", "title": "AI Mobility Assistant", "description": "Chatbot for outgoing students", "url": "https://ai.sumos-project.eu/sl/c/fov-outgoing" },
     { "institution": "fov", "direction": "outgoing", "kind": "faq", "title": "Frequently asked questions", "description": "Answers for outgoing students", "url": "https://g67c25e3a79f258-sumosai.adb.eu-frankfurt-1.oraclecloudapps.com/ords/r/sumosai/sumos-faq/faceted-search?P4_INSTITUTION=UM%20FOV&P4_STUDENT_CLASS=out" },
     { "institution": "fov", "direction": "outgoing", "kind": "documents", "title": "Documents & resources", "description": "Forms and guides for your application", "url": "https://www.erasmusplus.um.si/studij/prijava/dokumenti-in-obrazci/" },
+    { "institution": "fov", "direction": "outgoing", "kind": "course-information", "title": "Course information", "description": "Course catalogue of your home institution", "url": "https://www.erasmusplus.um.si/wp-content/uploads/2026/06/FOV_2026-2027_8_6_2026.pdf" },
     { "institution": "fov", "direction": "outgoing", "kind": "contact", "title": "Contact Mobility Office", "description": "International relations office at home", "url": "https://www.fov.um.si/studij/mobilnost_studentov/erasmus-studij-v-tujini/" },
 
     { "institution": "fov", "direction": "incoming", "kind": "ai-assistant", "title": "AI Mobility Assistant", "description": "Chatbot for incoming students", "url": "https://ai.sumos-project.eu/en/c/fov-incoming-incoming" },
@@ -87,6 +89,7 @@
     { "institution": "foi", "direction": "outgoing", "kind": "ai-assistant", "title": "AI Mobility Assistant", "description": "Chatbot for outgoing students", "url": null },
     { "institution": "foi", "direction": "outgoing", "kind": "faq", "title": "Frequently asked questions", "description": "Answers for outgoing students", "url": "https://g67c25e3a79f258-sumosai.adb.eu-frankfurt-1.oraclecloudapps.com/ords/r/sumosai/sumos-faq/faceted-search?P4_INSTITUTION=UNIZG%20FOI&P4_STUDENT_CLASS=out" },
     { "institution": "foi", "direction": "outgoing", "kind": "documents", "title": "Documents & resources", "description": "Forms and guides for your application", "url": null },
+    { "institution": "foi", "direction": "outgoing", "kind": "course-information", "title": "Course information", "description": "Course catalogue of your home institution", "url": null },
     { "institution": "foi", "direction": "outgoing", "kind": "contact", "title": "Contact Mobility Office", "description": "International relations office at home", "url": null },
 
     { "institution": "foi", "direction": "incoming", "kind": "ai-assistant", "title": "AI Mobility Assistant", "description": "Chatbot for incoming students", "url": null },
@@ -98,6 +101,7 @@
     { "institution": "esiea", "direction": "outgoing", "kind": "ai-assistant", "title": "AI Mobility Assistant", "description": "Chatbot for outgoing students", "url": null },
     { "institution": "esiea", "direction": "outgoing", "kind": "faq", "title": "Frequently asked questions", "description": "Answers for outgoing students", "url": "https://g67c25e3a79f258-sumosai.adb.eu-frankfurt-1.oraclecloudapps.com/ords/r/sumosai/sumos-faq/faceted-search?P4_INSTITUTION=ESIEA&P4_STUDENT_CLASS=out" },
     { "institution": "esiea", "direction": "outgoing", "kind": "documents", "title": "Documents & resources", "description": "Forms and guides for your application", "url": null },
+    { "institution": "esiea", "direction": "outgoing", "kind": "course-information", "title": "Course information", "description": "Course catalogue of your home institution", "url": null },
     { "institution": "esiea", "direction": "outgoing", "kind": "contact", "title": "Contact Mobility Office", "description": "International relations office at home", "url": null },
 
     { "institution": "esiea", "direction": "incoming", "kind": "ai-assistant", "title": "AI Mobility Assistant", "description": "Chatbot for incoming students", "url": null },
@@ -109,6 +113,7 @@
     { "institution": "uniza", "direction": "outgoing", "kind": "ai-assistant", "title": "AI Mobility Assistant", "description": "Chatbot for outgoing students", "url": null },
     { "institution": "uniza", "direction": "outgoing", "kind": "faq", "title": "Frequently asked questions", "description": "Answers for outgoing students", "url": "https://g67c25e3a79f258-sumosai.adb.eu-frankfurt-1.oraclecloudapps.com/ords/r/sumosai/sumos-faq/faceted-search?P4_INSTITUTION=UNIZA%20FRI&P4_STUDENT_CLASS=out" },
     { "institution": "uniza", "direction": "outgoing", "kind": "documents", "title": "Documents & resources", "description": "Forms and guides for your application", "url": null },
+    { "institution": "uniza", "direction": "outgoing", "kind": "course-information", "title": "Course information", "description": "Course catalogue of your home institution", "url": "https://www.uniza.sk/images/pdf/erasmus/EN/2026/2026-UNIZA-FRI.pdf" },
     { "institution": "uniza", "direction": "outgoing", "kind": "contact", "title": "Contact Mobility Office", "description": "International relations office at home", "url": "https://www.fri.uniza.sk/page/general-information-erasmus-sk-zilina01" },
 
     { "institution": "uniza", "direction": "incoming", "kind": "ai-assistant", "title": "AI Mobility Assistant", "description": "Chatbot for incoming students", "url": null },

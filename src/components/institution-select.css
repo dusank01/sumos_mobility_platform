@@ -98,6 +98,11 @@
   width: 36px;
 }
 
+.inst-select__value-logo--globe img {
+  width: 20px;
+  height: 20px;
+}
+
 .inst-select__value-name {
   font-size: var(--text-body-size);
   font-weight: var(--font-weight-medium);
@@ -151,8 +156,8 @@
 .inst-select__menu {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 6px;
+  gap: 0;
+  padding: 4px;
   outline: none;
 }
 
@@ -160,7 +165,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-12);
-  padding: var(--space-8) var(--space-12) var(--space-8) var(--space-8);
+  padding: 6px var(--space-12) 6px 6px;
   border-radius: 6px;
   cursor: pointer;
   outline: none;
@@ -189,16 +194,22 @@
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 76px;
-  height: 44px;
+  width: 68px;
+  height: 34px;
   background: var(--sumos-gray-50);
   border-radius: 6px;
 }
 
 .inst-option__logo img {
-  width: 72px;
-  height: 28.8px;
+  width: 64px;
+  height: 26px;
   object-fit: contain;
+}
+
+/* 'Other institution': small globe mark instead of a stretched logo slot */
+.inst-option__logo--globe img {
+  width: 20px;
+  height: 20px;
 }
 
 .inst-option__text {
@@ -209,13 +220,15 @@
 }
 
 .inst-option__name {
-  font-size: 15px;
+  font-size: 14px;
+  line-height: 18px;
   font-weight: var(--font-weight-medium);
   color: var(--sumos-blue-300);
 }
 
 .inst-option__desc {
-  font-size: var(--text-caption-size);
+  font-size: 12px;
+  line-height: 16px;
   font-weight: var(--font-weight-regular);
   color: var(--sumos-blue-200);
 }
